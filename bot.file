@@ -1,0 +1,8 @@
+import os
+from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters
+from google import genai
+
+# Gemini API Key သတ်မှတ်ခြင်းclient = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+async def start(update, context):
+    await context.bot.send_message(chat_id=update.effective_chat.id, text="Hello! I am—
