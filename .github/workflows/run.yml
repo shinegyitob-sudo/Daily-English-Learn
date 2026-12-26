@@ -1,0 +1,24 @@
+on:
+  schedule:
+    - cron: '0 * * * *'  # တစ်နာရီတစ်ခါ run မယ်
+  workflow_dispatch:  # ကိုယ်တိုင် နှိပ်run လို့ရအောင်
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install python-telegram-bot google-genai
+
+      - name: Run bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot.py
