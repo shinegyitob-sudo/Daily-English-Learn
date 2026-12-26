@@ -45,6 +45,4 @@ def main():
     logger.info("Starting Telegram Bot...")
     application.run_polling()
 
-
-if name == "main":
     main()
